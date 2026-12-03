@@ -67,3 +67,8 @@ export function matchedWeight(rules: readonly AttributeRule[]): number {
   }
   return sum;
 }
+
+/** How many rules matched. */
+export function matchedRuleCount(rules: readonly AttributeRule[]): number {
+  return rules.length;
+}
