@@ -55,3 +55,15 @@ export function previewAttributeMatches(input: {
   }
   return matched;
 }
+
+/** Sum of weights on already-matched rules. Not a fee quote. */
+export function matchedWeight(rules: readonly AttributeRule[]): number {
+  let sum = 0;
+  for (const rule of rules) {
+    if (!Number.isInteger(rule.weight) || rule.weight < 0) {
+      throw new Error("bad weight");
+    }
+    sum += rule.weight;
+  }
+  return sum;
+}
