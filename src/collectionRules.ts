@@ -46,6 +46,16 @@ export function notifySlotsLeft(accounts: readonly string[]): number | null {
   return MAX_NOTIFY_ACCOUNTS - row.size;
 }
 
+/** True when the authorized list is at the 24-account cap. */
+export function isAuthFull(accounts: readonly string[]): boolean {
+  return authSlotsLeft(accounts) === 0;
+}
+
+/** True when the notify list is at the 24-account cap. */
+export function isNotifyFull(accounts: readonly string[]): boolean {
+  return notifySlotsLeft(accounts) === 0;
+}
+
 export const MAX_MARKET_FEE = 0.15;
 
 export type FeeResult =
