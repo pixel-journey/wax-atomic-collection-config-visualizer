@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { previewRoyalty } from "./royaltyRules";
+import { previewRoyalty, recipientCount } from "./royaltyRules";
 
 const even = {
   fee: 100,
@@ -14,7 +14,8 @@ const even = {
 
 describe("royalty categories", () => {
   it("splits founders and a template match, and keeps the remainder for the author", () => {
-    expect(previewRoyalty(even)).toEqual({
+    const row = previewRoyalty(even);
+    expect(row).toEqual({
       ok: true,
       recipients: [
         { recipient: "alice", amount: 25 },
@@ -23,6 +24,7 @@ describe("royalty categories", () => {
       ],
       authorDust: 0,
     });
+    if (row.ok) expect(recipientCount(row)).toBe(3);
     expect(previewRoyalty({
       ...even,
       fee: 10,
