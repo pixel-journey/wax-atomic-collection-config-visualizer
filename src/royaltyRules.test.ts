@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { previewRoyalty, recipientCount } from "./royaltyRules";
+import { previewRoyalty, recipientCount, totalPaid } from "./royaltyRules";
 
 const even = {
   fee: 100,
@@ -24,7 +24,10 @@ describe("royalty categories", () => {
       ],
       authorDust: 0,
     });
-    if (row.ok) expect(recipientCount(row)).toBe(3);
+    if (row.ok) {
+      expect(recipientCount(row)).toBe(3);
+      expect(totalPaid(row)).toBe(100);
+    }
     expect(previewRoyalty({
       ...even,
       fee: 10,
