@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { matchedWeight, previewAttributeMatches } from "./attributeMatch";
+import { matchedRuleCount, matchedWeight, previewAttributeMatches } from "./attributeMatch";
 
 const layers = [
   { source: 1 as const, values: { rarity: "common", zeta: "z" } },
@@ -15,8 +15,9 @@ const rules = [
 
 describe("attribute royalty matches", () => {
   it("lets immutable data win in merged mode and looks up source 0", () => {
-    expect(previewAttributeMatches({ mode: "merged", schemaEmpty: false, layers, rules }).map((rule) => rule.weight))
-      .toEqual([1, 4]);
+    const merged = previewAttributeMatches({ mode: "merged", schemaEmpty: false, layers, rules });
+    expect(merged.map((rule) => rule.weight)).toEqual([1, 4]);
+    expect(matchedRuleCount(merged)).toBe(2);
   });
 
   it("matches every layer in granular mode, and matches nothing on an empty schema", () => {
