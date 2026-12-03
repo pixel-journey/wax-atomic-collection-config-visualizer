@@ -1,6 +1,8 @@
 import { describe, expect, it } from "vitest";
 import {
   authSlotsLeft,
+  isAuthFull,
+  isNotifyFull,
   notifySlotsLeft,
   previewAuthorizedList,
   previewNotifyList,
@@ -13,7 +15,9 @@ describe("collection config rules", () => {
   it("refuses an authorized list longer than 24", () => {
     expect(previewAuthorizedList(Array(24).fill("alice"))).toEqual({ ok: true, size: 24 });
     expect(authSlotsLeft(Array(20).fill("alice"))).toBe(4);
+    expect(isAuthFull(Array(20).fill("alice"))).toBe(false);
     expect(authSlotsLeft(Array(24).fill("alice"))).toBe(0);
+    expect(isAuthFull(Array(24).fill("alice"))).toBe(true);
     expect(previewAuthorizedList(Array(25).fill("alice"))).toEqual({
       ok: false,
       reason: "Can only have up to 24 authorized accounts",
@@ -24,6 +28,7 @@ describe("collection config rules", () => {
   it("refuses a notify list longer than 24", () => {
     expect(previewNotifyList(Array(24).fill("bob"))).toEqual({ ok: true, size: 24 });
     expect(notifySlotsLeft(Array(10).fill("bob"))).toBe(14);
+    expect(isNotifyFull(Array(24).fill("bob"))).toBe(true);
     expect(previewNotifyList(Array(25).fill("bob"))).toEqual({
       ok: false,
       reason: "Can only have up to 24 notify accounts",
