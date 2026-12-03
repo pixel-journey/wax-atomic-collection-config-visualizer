@@ -72,3 +72,8 @@ export function previewRoyalty(input: {
 export function recipientCount(r: Extract<Royalty, { ok: true }>): number {
   return r.recipients.filter((row) => row.amount > 0).length;
 }
+
+/** Sum of positive recipient amounts (fee − authorDust when ok). */
+export function totalPaid(r: Extract<Royalty, { ok: true }>): number {
+  return r.recipients.reduce((sum, row) => sum + row.amount, 0);
+}
