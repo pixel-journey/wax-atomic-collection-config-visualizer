@@ -29,6 +29,23 @@ export function previewNotifyList(accounts: readonly string[]): ListResult {
   return { ok: true, size: accounts.length };
 }
 
+export const MAX_AUTH_ACCOUNTS = 24;
+export const MAX_NOTIFY_ACCOUNTS = 24;
+
+/** Slots still available under the 24-account authorized list cap. Null when already over. */
+export function authSlotsLeft(accounts: readonly string[]): number | null {
+  const row = previewAuthorizedList(accounts);
+  if (!row.ok) return null;
+  return MAX_AUTH_ACCOUNTS - row.size;
+}
+
+/** Slots still available under the 24-account notify list cap. Null when already over. */
+export function notifySlotsLeft(accounts: readonly string[]): number | null {
+  const row = previewNotifyList(accounts);
+  if (!row.ok) return null;
+  return MAX_NOTIFY_ACCOUNTS - row.size;
+}
+
 export const MAX_MARKET_FEE = 0.15;
 
 export type FeeResult =
