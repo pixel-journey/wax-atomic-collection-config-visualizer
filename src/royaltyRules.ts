@@ -67,3 +67,8 @@ export function previewRoyalty(input: {
     authorDust: input.fee - distributed,
   };
 }
+
+/** How many distinct recipients received a positive share. */
+export function recipientCount(r: Extract<Royalty, { ok: true }>): number {
+  return r.recipients.filter((row) => row.amount > 0).length;
+}
