@@ -87,3 +87,8 @@ export function isZeroDust(r: Extract<Royalty, { ok: true }>): boolean {
 export function hasDust(r: Extract<Royalty, { ok: true }>): boolean {
   return r.authorDust > 0;
 }
+
+/** True when no recipient received a positive share. */
+export function isUnpaid(r: Extract<Royalty, { ok: true }>): boolean {
+  return totalPaid(r) === 0;
+}
