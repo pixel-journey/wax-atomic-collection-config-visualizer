@@ -77,3 +77,8 @@ export function recipientCount(r: Extract<Royalty, { ok: true }>): number {
 export function totalPaid(r: Extract<Royalty, { ok: true }>): number {
   return r.recipients.reduce((sum, row) => sum + row.amount, 0);
 }
+
+/** True when author dust is zero (full integer split). */
+export function isZeroDust(r: Extract<Royalty, { ok: true }>): boolean {
+  return r.authorDust === 0;
+}
