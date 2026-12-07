@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { previewRoyalty, recipientCount, totalPaid } from "./royaltyRules";
+import { isZeroDust, previewRoyalty, recipientCount, totalPaid } from "./royaltyRules";
 
 const even = {
   fee: 100,
@@ -27,14 +27,16 @@ describe("royalty categories", () => {
     if (row.ok) {
       expect(recipientCount(row)).toBe(3);
       expect(totalPaid(row)).toBe(100);
+      expect(isZeroDust(row)).toBe(true);
     }
-    expect(previewRoyalty({
+    const dusty = previewRoyalty({
       ...even,
       fee: 10,
       splitTemplates: 0,
       templateRecipients: null,
       founders: [{ recipient: "alice", weight: 1 }, { recipient: "bob", weight: 2 }],
-    })).toEqual({
+    });
+    expect(dusty).toEqual({
       ok: true,
       recipients: [
         { recipient: "alice", amount: 3 },
@@ -42,6 +44,7 @@ describe("royalty categories", () => {
       ],
       authorDust: 1,
     });
+    if (dusty.ok) expect(isZeroDust(dusty)).toBe(false);
   });
 
   it("gives a fee with no live category to the author, and refuses a bundle", () => {
