@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { matchedRuleCount, matchedWeight, previewAttributeMatches } from "./attributeMatch";
+import { isNoMatch, matchedRuleCount, matchedWeight, previewAttributeMatches } from "./attributeMatch";
 
 const layers = [
   { source: 1 as const, values: { rarity: "common", zeta: "z" } },
@@ -18,12 +18,15 @@ describe("attribute royalty matches", () => {
     const merged = previewAttributeMatches({ mode: "merged", schemaEmpty: false, layers, rules });
     expect(merged.map((rule) => rule.weight)).toEqual([1, 4]);
     expect(matchedRuleCount(merged)).toBe(2);
+    expect(isNoMatch(merged)).toBe(false);
   });
 
   it("matches every layer in granular mode, and matches nothing on an empty schema", () => {
     expect(previewAttributeMatches({ mode: "granular", schemaEmpty: false, layers, rules }).map((rule) => rule.weight))
       .toEqual([2, 3]);
-    expect(previewAttributeMatches({ mode: "merged", schemaEmpty: true, layers, rules })).toEqual([]);
+    const empty = previewAttributeMatches({ mode: "merged", schemaEmpty: true, layers, rules });
+    expect(empty).toEqual([]);
+    expect(isNoMatch(empty)).toBe(true);
   });
 
   it("matchedWeight sums 1+4 in merged and 2+3 in granular", () => {
