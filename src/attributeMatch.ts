@@ -72,3 +72,8 @@ export function matchedWeight(rules: readonly AttributeRule[]): number {
 export function matchedRuleCount(rules: readonly AttributeRule[]): number {
   return rules.length;
 }
+
+/** True when the matched list is empty. */
+export function isNoMatch(rules: readonly AttributeRule[]): boolean {
+  return rules.length === 0;
+}
