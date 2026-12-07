@@ -82,3 +82,8 @@ export function totalPaid(r: Extract<Royalty, { ok: true }>): number {
 export function isZeroDust(r: Extract<Royalty, { ok: true }>): boolean {
   return r.authorDust === 0;
 }
+
+/** True when the author residual is strictly positive. */
+export function hasDust(r: Extract<Royalty, { ok: true }>): boolean {
+  return r.authorDust > 0;
+}
