@@ -1,6 +1,6 @@
 # wax-atomic-collection-config-visualizer
 
-> **Home for collection fee, auth lists, and notify lists.** Lists longer than 24 are refused. Market fee is 0 to 0.15. AtomicMarket reads the fee live at settlement: the buyer pays the listed price, the split moves. The course is [EDUCATION.md](./EDUCATION.md). Related rules live in [wax-atomic-template-and-schema-explorer](https://github.com/pixel-journey/wax-atomic-template-and-schema-explorer) (schemas, templates) and [wax-atomicassets-v2-action-previews](https://github.com/pixel-journey/wax-atomicassets-v2-action-previews) (author, RAM, offers). Do not open a new micro-repo for a single check that belongs here.
+> **Home for collection fee, auth lists, and notify lists.** Lists longer than 24 are refused. Market fee is 0 to 0.15. AtomicMarket reads the fee live at settlement: the buyer pays the listed price, the split moves. Unsigned `addcolauth` / `remcolauth` / `addnotifyacc`: [COL-AUTH.md](./COL-AUTH.md). The course is [EDUCATION.md](./EDUCATION.md). Related rules live in [wax-atomic-template-and-schema-explorer](https://github.com/pixel-journey/wax-atomic-template-and-schema-explorer) (schemas, templates, mint) and [wax-atomicassets-v2-action-previews](https://github.com/pixel-journey/wax-atomicassets-v2-action-previews) (author, RAM, offers). Do not open a new micro-repo for a single check that belongs here.
 
 **Official sources, still live:**
 - [Managing AA Collections](https://docs.wax.io/build/tutorials/howto_atomicassets/collection_js)
@@ -11,7 +11,7 @@
 > **Category:** Atomic Ecosystem – Collection Configuration
 > **Parent Catalog:** [wax-ecosystem-blueprint-catalog](https://github.com/pixel-journey/wax-ecosystem-blueprint-catalog)
 > **Related Perfected Foundations:** [pixel-journey-standards](https://github.com/pixel-journey/pixel-journey-standards) · [pixel-journey-templates](https://github.com/pixel-journey/pixel-journey-templates) · [gitbook-docs](https://github.com/pixel-journey/gitbook-docs)
-> **Trust label:** `educational-reference` — the pure functions in `src/collectionRules.ts` are tested (`npm test`). The React visualizer is not. See [VERIFICATION-LOG.md](./VERIFICATION-LOG.md).
+> **Trust label:** `educational-reference` — the pure functions in `src/collectionRules.ts` and `src/colAuthShape.ts` are tested (`npm test`). The React visualizer is not. See [VERIFICATION-LOG.md](./VERIFICATION-LOG.md).
 
 **Goal:** Deliver a premium, educational reference for understanding, inspecting, and reasoning about AtomicAssets **collection-level** configuration on WAX — market fee, notify accounts, author/authorized accounts, and how those settings affect players and marketplaces. Collection config is small in surface area and large in consequence.
 
