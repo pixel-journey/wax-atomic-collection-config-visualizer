@@ -14,29 +14,41 @@ const config = {
 describe("royalty admin", () => {
   it("refuses a mode with no category, founders on a zero split, and a mode flip that would orphan rules", () => {
     expect(previewSetRoyaltyConfig(config)).toEqual({ ok: true, action: "setroyalconf" });
-    expect(previewSetRoyaltyConfig({ ...config, splitFounders: 0, splitTemplates: 0, splitAttributes: 0 }).reason)
-      .toContain("At least one");
-    expect(previewSetRoyaltyConfig({ ...config, splitFounders: 0 }).reason).toContain("founders must be empty");
-    expect(previewSetRoyaltyConfig({ ...config, modeChanges: true, rulesExist: true }).reason)
-      .toBe("attribute_mode can't be changed while attribute rules exist. Delete the rules first");
+    const noCategory = previewSetRoyaltyConfig({ ...config, splitFounders: 0, splitTemplates: 0, splitAttributes: 0 });
+    expect(noCategory.ok).toBe(false);
+    if (!noCategory.ok) expect(noCategory.reason).toContain("At least one");
+    const foundersOnZero = previewSetRoyaltyConfig({ ...config, splitFounders: 0 });
+    expect(foundersOnZero.ok).toBe(false);
+    if (!foundersOnZero.ok) expect(foundersOnZero.reason).toContain("founders must be empty");
+    const modeFlip = previewSetRoyaltyConfig({ ...config, modeChanges: true, rulesExist: true });
+    expect(modeFlip.ok).toBe(false);
+    if (!modeFlip.ok) {
+      expect(modeFlip.reason).toBe("attribute_mode can't be changed while attribute rules exist. Delete the rules first");
+    }
   });
 
   it("packs a string key and refuses a float key and a merged source that is not 0", () => {
     expect(hashStringAttribute(0, "rarity", "common")).toBe(
       "13cd53b0f99f6d0b9635589a0ce9a9218475fa5778a5fa628396ac29eea11855",
     );
-    expect(previewSetAttributeRule({
+    const packed = previewSetAttributeRule({
       hasConfig: true, mode: 0, source: 0, field: "rarity", valueKind: "string", value: "common",
       weight: 1, recipients: [{ account: "alice", weight: 1 }],
-    }).hash).toBe("13cd53b0f99f6d0b9635589a0ce9a9218475fa5778a5fa628396ac29eea11855");
-    expect(previewSetAttributeRule({
+    });
+    expect(packed.ok).toBe(true);
+    if (packed.ok) expect(packed.hash).toBe("13cd53b0f99f6d0b9635589a0ce9a9218475fa5778a5fa628396ac29eea11855");
+    const mergedSource = previewSetAttributeRule({
       hasConfig: true, mode: 0, source: 1, field: "rarity", valueKind: "string", value: "common",
       weight: 1, recipients: [{ account: "alice", weight: 1 }],
-    }).reason).toContain("source must be 0");
-    expect(previewSetAttributeRule({
+    });
+    expect(mergedSource.ok).toBe(false);
+    if (!mergedSource.ok) expect(mergedSource.reason).toContain("source must be 0");
+    const floatKey = previewSetAttributeRule({
       hasConfig: true, mode: 0, source: 0, field: "rarity", valueKind: "float",
       weight: 1, recipients: [{ account: "alice", weight: 1 }],
-    }).reason).toBe("float typed attributes can't be used as royalty match keys");
+    });
+    expect(floatKey.ok).toBe(false);
+    if (!floatKey.ok) expect(floatKey.reason).toBe("float typed attributes can't be used as royalty match keys");
   });
 
   it("hashes uint32(5) and int32(5) to different keys", () => {
