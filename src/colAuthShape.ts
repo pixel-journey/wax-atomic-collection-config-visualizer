@@ -125,3 +125,28 @@ export function buildAddNotifyAcc(input: {
     },
   };
 }
+
+/** Remove a notify account. Host should confirm the row still exists. */
+export function buildRemNotifyAcc(input: {
+  author: string;
+  collectionName: string;
+  accountToRemove: string;
+  permission?: string;
+}): { ok: false; reason: string } | { ok: true; action: ChainAction; executed: false } {
+  if (!NAME.test(input.author) || !NAME.test(input.collectionName) || !NAME.test(input.accountToRemove)) {
+    return { ok: false, reason: "author, collection, and account must be Antelope names" };
+  }
+  return {
+    ok: true,
+    executed: false,
+    action: {
+      account: "atomicassets",
+      name: "remnotifyacc",
+      authorization: [{ actor: input.author, permission: input.permission ?? "active" }],
+      data: {
+        collection_name: input.collectionName,
+        account_to_remove: input.accountToRemove,
+      },
+    },
+  };
+}
