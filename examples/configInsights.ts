@@ -10,7 +10,7 @@ export function describeMarketFee(bps: number | undefined): string {
     return "Market fee not provided in this dataset";
   }
   const pct = bps / 100;
-  return `${bps} bps (${pct.toFixed(2)}% of applicable market sales)";
+  return `${bps} bps (${pct.toFixed(2)}% of applicable market sales)`;
 }
 
 export function buildImpactNotes(config: CollectionConfig): ImpactNote[] {

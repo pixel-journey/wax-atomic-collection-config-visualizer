@@ -1,9 +1,9 @@
 import { describe, expect, it } from "vitest";
-import { isNoMatch, matchedRuleCount, matchedWeight, previewAttributeMatches } from "./attributeMatch";
+import { isNoMatch, matchedRuleCount, matchedWeight, previewAttributeMatches, type Layer } from "./attributeMatch";
 
-const layers = [
-  { source: 1 as const, values: { rarity: "common", zeta: "z" } },
-  { source: 2 as const, values: { rarity: "rare" } },
+const layers: Layer[] = [
+  { source: 1, values: { rarity: "common", zeta: "z" } },
+  { source: 2, values: { rarity: "rare" } },
 ];
 
 const rules = [
