@@ -3,6 +3,7 @@ import {
   buildAddColAuth,
   buildAddNotifyAcc,
   buildRemColAuth,
+  buildRemNotifyAcc,
   canMintAsAuthorized,
 } from "./colAuthShape";
 
@@ -47,5 +48,16 @@ describe("collection auth shapes", () => {
       accountToRemove: "bot",
     });
     expect(rem.ok).toBe(true);
+
+    const remN = buildRemNotifyAcc({
+      author: "author",
+      collectionName: "pixeljourney",
+      accountToRemove: "ops",
+    });
+    expect(remN.ok).toBe(true);
+    if (remN.ok) {
+      expect(remN.action.name).toBe("remnotifyacc");
+      expect(remN.executed).toBe(false);
+    }
   });
 });
